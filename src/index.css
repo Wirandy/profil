@@ -1,0 +1,120 @@
+:root {
+  --color-mario-red: #E70012;
+  --color-luigi-green: #03AC13;
+  --color-sky-blue: #5C94FC;
+  --color-ground-brick: #C84C0C;
+  --color-coin-gold: #FFD800;
+  --color-text-white: #FFFFFF;
+  --color-text-black: #000000;
+  --color-hud-bg: #000000;
+  --font-primary: 'Press Start 2P', cursive;
+  --font-secondary: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewport="0 0 24 24" fill="black" stroke="white"><path d="M0,0 L12,12 L6,14 L6,24 L0,0 Z"/></svg>'), auto;
+  /* Fallback cursor, ideally replace with strict pixel art cursor image later */
+}
+
+body {
+  font-family: var(--font-secondary);
+  background-color: var(--color-sky-blue);
+  color: var(--color-text-black);
+  overflow-x: hidden;
+  image-rendering: pixelated;
+  /* Essential for 8-bit look */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+.pixel-font {
+  font-family: var(--font-primary);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sky-blue);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ground-brick);
+  border: 2px solid #000;
+}
+
+/* NES.css style container utility */
+.nes-container {
+  position: relative;
+  padding: 1rem;
+  margin: 1rem;
+  border: 4px solid black;
+  background: white;
+  box-shadow:
+    -4px -4px 0 white,
+    4px -4px 0 white,
+    -4px 4px 0 white,
+    4px 4px 0 white,
+    -4px 0 0 black,
+    4px 0 0 black,
+    0 -4px 0 black,
+    0 4px 0 black;
+  /* Classic NES CSS shadow hack */
+}
+
+.nes-btn {
+  border: 4px solid black;
+  padding: 10px 20px;
+  background: var(--color-mario-red);
+  color: white;
+  text-transform: uppercase;
+  font-size: 1rem;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  box-shadow: inset -4px -4px #9e0b16;
+}
+
+.nes-btn:hover {
+  background: #ff3333;
+}
+
+.nes-btn:active {
+  transform: translateY(4px);
+  box-shadow: inset -2px -2px #9e0b16;
+}
+
+/* Utility for section spacing to allow scroll "walk" */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  /* Prevent horizontal scroll on mobile */
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .timeline-container {
+    flex-direction: column !important;
+    overflow-x: hidden !important;
+  }
+
+  .pipe-container {
+    gap: 20px !important;
+  }
+}
